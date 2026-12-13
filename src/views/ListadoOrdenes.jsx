@@ -84,7 +84,8 @@ const ListadoOrdenes = ({ soloLectura = false }) => {
     <div className="bg-white p-4 rounded shadow-sm mb-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="fw-bold text-dark m-0">
-          {soloLectura ? '📋 Consulta de Órdenes' : '📋 Gestión de Órdenes'}
+          <i className="bi bi-receipt me-2"></i>
+          {soloLectura ? 'Consulta de Órdenes' : 'Gestión de Órdenes'}
         </h2>
       </div>
 
@@ -117,14 +118,16 @@ const ListadoOrdenes = ({ soloLectura = false }) => {
                     className="btn btn-sm btn-outline-dark me-2"
                     onClick={() => abrirBoleta(orden)}
                   >
-                    👁️ Ver Boleta
+                    <i className="bi bi-eye-fill me-2"></i>
+                    Ver Boleta
                   </button>
                   {!soloLectura && (
                     <button
                       className="btn btn-sm btn-secondary"
                       onClick={() => handleCambiarEstado(orden.id)}
                     >
-                      🔄 Cambiar Estado
+                      <i className="bi bi-arrow-repeat me-2"></i>
+                      Cambiar Estado
                     </button>
                   )}
                 </td>
@@ -140,7 +143,10 @@ const ListadoOrdenes = ({ soloLectura = false }) => {
           <div className="modal-dialog modal-lg modal-dialog-centered">
             <div className="modal-content shadow-lg">
               <div className="modal-header bg-dark text-white">
-                <h5 className="modal-title fw-bold">🧾 Detalle de Boleta: {boletaActiva.id}</h5>
+                <h5 className="modal-title fw-bold">
+                  <i className="bi bi-receipt me-2"></i>
+                  Detalle de Boleta: {boletaActiva.id}
+                </h5>
                 <button type="button" className="btn-close btn-close-white" onClick={cerrarBoleta}></button>
               </div>
 
@@ -205,7 +211,8 @@ const ListadoOrdenes = ({ soloLectura = false }) => {
                   Cerrar
                 </button>
                 <button type="button" className="btn btn-success" onClick={() => window.print()}>
-                  🖨️ Imprimir Boleta
+                  <i className="bi bi-printer me-2"></i>
+                  Imprimir Boleta
                 </button>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, } from 'recharts';
 import html2pdf from 'html2pdf.js';
 import { obtenerEstadisticasUsuarios } from '../services/api';
 
@@ -55,7 +55,8 @@ export default function Reportes() {
           className="btn btn-primary shadow-sm"
           data-html2canvas-ignore
         >
-          📄 Exportar PDF
+          <i className="bi bi-file-earmark-pdf me-2"></i>
+          Exportar PDF
         </button>
       </div>
 

@@ -50,7 +50,10 @@ const ListadoCategorias = () => {
   return (
     <div className="bg-white p-4 rounded shadow-sm mb-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="fw-bold text-dark m-0">🏷️ Gestión de Categorías</h2>
+        <h2 className="fw-bold text-dark m-0">
+          <i className="bi bi-tags me-2"></i>
+          Gestión de Categorías
+        </h2>
         <button className="btn btn-success fw-bold shadow-sm" onClick={handleAbrirCrear}>
           + Nueva Categoría
         </button>
@@ -84,13 +87,15 @@ const ListadoCategorias = () => {
                     className="btn btn-sm btn-primary me-2 shadow-sm"
                     onClick={() => handleAbrirEditar(cat)}
                   >
-                    ✏️ Editar
+                    <i className="bi bi-pencil-fill me-2"></i>
+                    Editar
                   </button>
                   <button
                     className="btn btn-sm btn-danger shadow-sm"
                     onClick={() => handleEliminar(cat.id)}
                   >
-                    🗑️ Eliminar
+                    <i className="bi bi-trash me-2"></i>
+                    Eliminar
                   </button>
                 </td>
               </tr>
@@ -106,7 +111,8 @@ const ListadoCategorias = () => {
             <div className="modal-content shadow">
               <div className="modal-header bg-dark text-white">
                 <h5 className="modal-title fw-bold">
-                  {modoEdicion ? '✏️ Editar Categoría' : '➕ Nueva Categoría'}
+                  <i className={modoEdicion ? 'bi bi-pencil me-2' : 'bi bi-plus-lg me-2'}></i>
+                  {modoEdicion ? 'Editar Categoría' : 'Nueva Categoría'}
                 </h5>
                 <button
                   type="button"

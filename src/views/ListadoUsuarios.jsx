@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { obtenerComunas, obtenerTodoUsuarios, obtenerIdUsuario, crearUsuarioAdmin, actualizarUsuarioAdmin, actualizarRolUsuario,} from '../services/api';
+import { obtenerComunas, obtenerTodoUsuarios, obtenerIdUsuario, crearUsuarioAdmin, actualizarUsuarioAdmin, actualizarRolUsuario, } from '../services/api';
 
 const RUTA_USUARIOS = '/admin/usuarios';
 
@@ -167,7 +167,10 @@ export default function ListadoUsuarios() {
   return (
     <div className="bg-white p-4 rounded shadow-sm mb-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="fw-bold m-0">👥 Gestión de Usuarios</h2>
+        <h2 className="fw-bold m-0">
+          <i className="bi bi-people-fill me-2"></i>
+          Gestión de Usuarios
+        </h2>
 
         {vista === 'lista' ? (
           <button
