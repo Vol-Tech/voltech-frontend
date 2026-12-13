@@ -111,7 +111,8 @@ const ListadoProductos = ({ soloLectura = false }) => {
     <div className="bg-white p-4 rounded shadow-sm mb-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="fw-bold text-dark m-0">
-          {soloLectura ? '📦 Catálogo de Productos' : '📦 Gestión de Productos'}
+          <i className="bi bi-box-seam me-2"></i>
+          {soloLectura ? 'Catálogo de Productos' : 'Gestión de Productos'}
         </h2>
         {!soloLectura && (
           <button className="btn btn-success fw-bold shadow-sm" onClick={handleAbrirCrear}>
@@ -162,7 +163,8 @@ const ListadoProductos = ({ soloLectura = false }) => {
                       className="btn btn-sm btn-outline-dark me-2 shadow-sm"
                       onClick={() => setProductoDetalle(prod)}
                     >
-                      👁️ Ver Detalle
+                      <i className="bi bi-eye-fill me-2"></i>
+                      Ver Detalle
                     </button>
 
                     {!soloLectura && (
@@ -171,13 +173,15 @@ const ListadoProductos = ({ soloLectura = false }) => {
                           className="btn btn-sm btn-primary me-2 shadow-sm"
                           onClick={() => handleAbrirEditar(prod)}
                         >
-                          ✏️ Editar
+                          <i className="bi bi-pencil-fill me-2"></i>
+                          Editar
                         </button>
                         <button
                           className="btn btn-sm btn-danger shadow-sm"
                           onClick={() => handleEliminar(prod.id)}
                         >
-                          🗑️ Eliminar
+                          <i className="bi bi-trash me-2"></i>
+                          Eliminar
                         </button>
                       </>
                     )}
@@ -201,7 +205,10 @@ const ListadoProductos = ({ soloLectura = false }) => {
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content shadow">
               <div className="modal-header bg-dark text-white">
-                <h5 className="modal-title fw-bold">📦 Detalle de Producto #{productoDetalle.id}</h5>
+                <h5 className="modal-title fw-bold">
+                  <i className="bi bi-box-seam-fill me-2"></i>
+                  Detalle de Producto #{productoDetalle.id}
+                </h5>
                 <button
                   type="button"
                   className="btn-close btn-close-white"
@@ -255,7 +262,8 @@ const ListadoProductos = ({ soloLectura = false }) => {
             <div className="modal-content shadow">
               <div className="modal-header bg-dark text-white">
                 <h5 className="modal-title fw-bold">
-                  {modoEdicion ? '✏️ Editar Producto' : '➕ Nuevo Producto'}
+                  <i className={modoEdicion ? 'bi bi-pencil-fill me-2' : 'bi bi-plus-lg me-2'}></i>
+                  {modoEdicion ? 'Editar Producto' : 'Nuevo Producto'}
                 </h5>
                 <button
                   type="button"
