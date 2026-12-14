@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCarrito } from '../context/CarritoContext';
-import { creacionPedido, actualizarDireccionDeUsuario, obtenerComunas,} from '../services/api';
+import { crearPago, actualizarDireccionDeUsuario, obtenerComunas } from '../services/api';
 import { guardarUltimaOrden } from '../services/ordenes';
 
 export default function Checkout() {
-  const { items, total, vaciar } = useCarrito();
+  const { items, total } = useCarrito();
   const navigate = useNavigate();
 
   const [pagando, setPagando] = useState(false);
@@ -106,36 +106,21 @@ export default function Checkout() {
       total,
     };
 
-   
     const datosDireccion = {
       calle: datos.calle,
       depto: datos.departamento || null,
       comunaId: Number(datos.comuna),
     };
 
-    
-    const datosDireccionPedido = {
-      calle: datos.calle,
-      departamento: datos.departamento,
-      region: clientePedido.region,
-      comuna: clientePedido.comuna,
-    };
-
-    const datosBoleta = {
-      usuario_id: usuario.id,
-      datosDireccion: datosDireccionPedido,
-      cliente: clientePedido,
-      carrito: items.map((item) => ({
-        producto_id: item.id,
-        cantidad: item.cantidad,
-        precio_unitario: item.precio,
-      })),
-      total,
-    };
-
     try {
       await actualizarDireccionDeUsuario(usuario.id, datosDireccion);
-      const respuesta = await creacionPedido(datosBoleta);
+
+      const { urlPago } = await crearPago(
+        items.map((item) => ({
+          productoId: item.id,
+          cantidad: item.cantidad,
+        }))
+      );
 
       const usuarioActualizado = {
         ...usuario,
@@ -148,15 +133,9 @@ export default function Checkout() {
       localStorage.setItem('usuario', JSON.stringify(usuarioActualizado));
       localStorage.setItem('voltech_user', JSON.stringify(usuarioActualizado));
 
-      guardarUltimaOrden({
-        ...ordenBase,
-        numero: respuesta?.numero || respuesta?.id || numeroLocal,
-        estado: 'exitoso',
-      });
+      guardarUltimaOrden({ ...ordenBase, estado: 'pendiente' });
 
-      vaciar();
-      alert('¡Compra realizada con éxito!');
-      navigate('/');
+      window.location.href = urlPago;
     } catch (error) {
       console.error('No se pudo realizar el pago:', error);
       guardarUltimaOrden({ ...ordenBase, estado: 'error' });

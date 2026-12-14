@@ -294,3 +294,13 @@ export const creacionPedido = async (datosBoleta) => {
 
   return parsearRespuesta(respuesta, 'Error al realizar el pedido');
 };
+
+export const crearPago = async (items) => {
+  const respuesta = await fetch('/api/v1/pago/preferencia', {
+    method: 'POST',
+    headers: getAuthHeaders(true),
+    body: JSON.stringify({ items }),
+  });
+
+  return parsearRespuesta(respuesta, 'Error al crear el pago con Mercado Pago');
+};

@@ -56,6 +56,9 @@ export function CarritoProvider({ children }) {
   );
 
   const value = {
+    agregar: agregarAlCarrito,
+    eliminar: eliminarDelCarrito,
+    vaciar: vaciarCarrito,
     carrito,
     items: carrito,
     agregarAlCarrito,
@@ -72,7 +75,7 @@ export function CarritoProvider({ children }) {
     total: totalPrecio,
   };
 
-  return <CarritoContext.Provider value={value}>{children}</CarritoContext.Provider>;
+  return <CarritoContext.Provider value={value} > {children}</CarritoContext.Provider >;
 }
 
 export function useCarrito() {
