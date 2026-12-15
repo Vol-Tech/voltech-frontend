@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCarrito } from '../context/CarritoContext';
-import { crearPago, actualizarDireccionDeUsuario, obtenerComunas } from '../services/api';
-import { guardarUltimaOrden } from '../services/ordenes';
+import { crearPago, actualizarDireccionDeUsuario, obtenerComunas, crearPedido } from '../services/api';
 
 export default function Checkout() {
   const { items, total } = useCarrito();
@@ -74,6 +73,7 @@ export default function Checkout() {
     }
   };
 
+  
   const pagar = async (e) => {
     e.preventDefault();
 
@@ -90,37 +90,30 @@ export default function Checkout() {
 
     setPagando(true);
 
-    const numeroLocal = Date.now().toString().slice(-8);
-
-    const clientePedido = {
-      ...datos,
-      region: comunaSeleccionada.regionNombre,
-      comuna: comunaSeleccionada.nombre,
-    };
-
-    const ordenBase = {
-      numero: numeroLocal,
-      codigo: `ORDER${numeroLocal.slice(-5)}`,
-      cliente: clientePedido,
-      items,
-      total,
-    };
-
     const datosDireccion = {
       calle: datos.calle,
       depto: datos.departamento || null,
       comunaId: Number(datos.comuna),
     };
 
+    const productosPedido = items.map((item) => ({
+      productoId: Number(item.id),
+      cantidad: Number(item.cantidad),
+    }));
+
     try {
       await actualizarDireccionDeUsuario(usuario.id, datosDireccion);
 
-      const { urlPago } = await crearPago(
-        items.map((item) => ({
-          productoId: item.id,
-          cantidad: item.cantidad,
-        }))
-      );
+      const { urlPago } = await crearPago(productosPedido);
+
+      if (!urlPago) {
+        throw new Error('Mercado Pago no devolvió una URL de pago');
+      }
+
+      await crearPedido({
+        usuarioId: Number(usuario.id),
+        items: productosPedido,
+      });
 
       const usuarioActualizado = {
         ...usuario,
@@ -133,16 +126,10 @@ export default function Checkout() {
       localStorage.setItem('usuario', JSON.stringify(usuarioActualizado));
       localStorage.setItem('voltech_user', JSON.stringify(usuarioActualizado));
 
-      guardarUltimaOrden({ ...ordenBase, estado: 'pendiente' });
-
       window.location.href = urlPago;
     } catch (error) {
-      console.error('No se pudo realizar el pago:', error);
-      guardarUltimaOrden({ ...ordenBase, estado: 'error' });
-      alert(
-        'Error al procesar el pago: ' +
-        (error.message || 'Intenta nuevamente')
-      );
+      console.error('No se pudo iniciar la compra:', error);
+      alert(error.message || 'No se pudo iniciar la compra');
     } finally {
       setPagando(false);
     }

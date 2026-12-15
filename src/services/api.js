@@ -3,6 +3,7 @@ const CATEGORIAS_URL = '/api/v1/categorias';
 const COMUNAS_URL = '/api/v1/comunas';
 const USUARIOS_URL = '/api/v1/usuarios';
 const CARRITO_URL = '/api/v1/carrito';
+const PEDIDOS_URL = '/api/v1/pedidos'
 
 const getAuthHeaders = (hasBody = false) => {
   const headers = {};
@@ -276,4 +277,22 @@ export const vaciarCarrito = async (usuarioId) => {
     headers: getAuthHeaders(),
   });
   return parsearRespuesta(respuesta, 'No se pudo vaciar el carrito');
+};
+
+export const crearPedido = async (datosPedido) => {
+  const respuesta = await fetch(PEDIDOS_URL, {
+    method: 'POST',
+    headers: getAuthHeaders(true),
+    body: JSON.stringify(datosPedido),
+  });
+
+  return parsearRespuesta(respuesta, 'No se pudo crear el pedido');
+};
+
+export const obtenerPedidos = async () => {
+  const respuesta = await fetch(PEDIDOS_URL, {
+    headers: getAuthHeaders(),
+  });
+
+  return parsearRespuesta(respuesta, 'No se pudieron cargar los pedidos');
 };
