@@ -1,8 +1,8 @@
-const API_ANTIGUA_URL = 'http://localhost:3000/api';
 const INVENTARIO_URL = '/api/v1/productos';
 const CATEGORIAS_URL = '/api/v1/categorias';
 const COMUNAS_URL = '/api/v1/comunas';
 const USUARIOS_URL = '/api/v1/usuarios';
+const CARRITO_URL = '/api/v1/carrito';
 
 const getAuthHeaders = (hasBody = false) => {
   const headers = {};
@@ -44,20 +44,6 @@ export const categorias = [
   { id: 'monitores', nombre: 'Monitores', imagen: '/img/Monitor Gamer.png' },
 ];
 
-export const regiones_comunas = {
-  Metropolitana: [
-    'Santiago', 'Puente Alto', 'Maipú', 'La Florida',
-    'Providencia', 'Las Condes', 'San Bernardo',
-  ],
-  Valparaíso: [
-    'Valparaíso', 'Viña del Mar', 'Quilpué',
-    'Villa Alemana', 'San Antonio',
-  ],
-  Biobío: [
-    'Concepción', 'Talcahuano', 'Chiguayante',
-    'Los Ángeles', 'Coronel',
-  ],
-};
 
 export const obtenerComunas = async () => {
   const respuesta = await fetch(COMUNAS_URL);
@@ -104,23 +90,6 @@ export const obtenerCategorias = async () => {
   }
 
   return datos;
-};
-
-// Funciones existentes, pendientes de migrar 
-export const obtenerProductosCriticos = async () => {
-  try {
-    const respuesta = await fetch(
-      `${API_ANTIGUA_URL}/productos/criticos`,
-      { headers: getAuthHeaders() }
-    );
-    return await parsearRespuesta(
-      respuesta,
-      'Error al obtener productos críticos'
-    );
-  } catch (error) {
-    console.error('Error en obtenerProductosCriticos:', error);
-    return [];
-  }
 };
 
 export const crearProd = async (nuevoProducto) => {
@@ -256,45 +225,6 @@ export const actualizarDireccionDeUsuario = async (id, datosDireccion) => {
   );
 };
 
-export const autenticarGoogleBackend = async (credential) => {
-  const respuesta = await fetch(`${API_ANTIGUA_URL}/auth/google`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ credential }),
-  });
-
-  return parsearRespuesta(
-    respuesta,
-    'Error al validar credencial de Google en el backend'
-  );
-};
-
-export const obtenerPedidosUsuario = async (usuarioId) => {
-  try {
-    const respuesta = await fetch(
-      `${API_ANTIGUA_URL}/pedidos/usuario/${usuarioId}`,
-      { headers: getAuthHeaders() }
-    );
-    return await parsearRespuesta(
-      respuesta,
-      `Error al obtener los pedidos del usuario ${usuarioId}`
-    );
-  } catch (error) {
-    console.error('Error en obtenerPedidosUsuario:', error);
-    return [];
-  }
-};
-
-export const creacionPedido = async (datosBoleta) => {
-  const respuesta = await fetch(`${API_ANTIGUA_URL}/pedidos`, {
-    method: 'POST',
-    headers: getAuthHeaders(true),
-    body: JSON.stringify(datosBoleta),
-  });
-
-  return parsearRespuesta(respuesta, 'Error al realizar el pedido');
-};
-
 export const crearPago = async (items) => {
   const respuesta = await fetch('/api/v1/pago/preferencia', {
     method: 'POST',
@@ -303,4 +233,47 @@ export const crearPago = async (items) => {
   });
 
   return parsearRespuesta(respuesta, 'Error al crear el pago con Mercado Pago');
+};
+
+export const obtenerCarrito = async (usuarioId) => {
+  const respuesta = await fetch(`${CARRITO_URL}/usuario/${usuarioId}`, {
+    headers: getAuthHeaders(),
+  });
+
+  return parsearRespuesta(respuesta, 'No se pudo cargar el carrito');
+};
+
+export const agregarItemCarrito = async (usuarioId, productoId, cantidad) => {
+  const respuesta = await fetch(CARRITO_URL, {
+    method: 'POST',
+    headers: getAuthHeaders(true),
+    body: JSON.stringify({ usuarioId, productoId, cantidad }),
+  });
+
+  return parsearRespuesta(respuesta, 'No se pudo añadir el producto al carrito');
+};
+
+export const cambiarCantidadItem = async (itemId, cantidad) => {
+  const respuesta = await fetch(`${CARRITO_URL}/${itemId}`, {
+    method: 'PUT',
+    headers: getAuthHeaders(true),
+    body: JSON.stringify({ cantidad }),
+  });
+  return parsearRespuesta(respuesta, 'No se pudo cambiar la cantidad');
+};
+
+export const eliminarItemCarrito = async (itemId) => {
+  const respuesta = await fetch(`${CARRITO_URL}/${itemId}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders(),
+  });
+  return parsearRespuesta(respuesta, 'No se pudo eliminar el producto');
+};
+
+export const vaciarCarrito = async (usuarioId) => {
+  const respuesta = await fetch(`${CARRITO_URL}/usuario/${usuarioId}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders(),
+  });
+  return parsearRespuesta(respuesta, 'No se pudo vaciar el carrito');
 };
